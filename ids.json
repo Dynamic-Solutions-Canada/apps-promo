@@ -82,13 +82,13 @@
       "ja-JP": "Immich の写真と動画のライブラリを、ネイティブのクラウドドライブとして Windows エクスプローラーに表示します。"
     },
     "repilot": {
-      "source": "Make your Copilot key actually useful.",
-      "es-ES": "Haz que tu tecla Copilot sea realmente útil.",
-      "fr-FR": "Rendez votre touche Copilot vraiment utile.",
-      "de-DE": "Mach deine Copilot-Taste wirklich nützlich.",
-      "zh-CN": "让你的 Copilot 键真正派上用场。",
-      "pt-BR": "Torne sua tecla Copilot realmente útil.",
-      "ja-JP": "Copilot キーをもっと便利に。"
+      "source": "Make the Copilot key do what you want.",
+      "es-ES": "Haz que la tecla Copilot haga lo que quieras.",
+      "fr-FR": "La touche Copilot fait ce que vous voulez.",
+      "de-DE": "Belege die Copilot-Taste nach deinen Wünschen.",
+      "zh-CN": "让 Copilot 键听你指挥。",
+      "pt-BR": "Faça a tecla Copilot fazer o que você quiser.",
+      "ja-JP": "Copilot キーを、好きな動作に。"
     },
     "hub-display-switch": {
       "source": "Plug in a USB hub and your PC switches its displays and audio to match.",
