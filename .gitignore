@@ -3,11 +3,12 @@ node_modules/
 bin/
 obj/
 
-# Part 3: the shared block, copied unchanged from winui-app-kit build/shared.gitignore at v1.2.0.
+# Part 3: the shared block, copied unchanged from winui-app-kit build/shared.gitignore at v2.10.2.
 # Shared block (HYG-6), from winui-app-kit build/shared.gitignore. Paste it unchanged as the last part
 # of every repo's .gitignore, so no earlier line can un-ignore what it covers. Change it in the kit.
 /.artifacts/
 /.windows-build/
+/.worktrees/
 .secrets/
 .aws/
 .env
