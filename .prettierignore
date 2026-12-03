@@ -4,3 +4,4 @@ Assets/PromotedApps/
 package-lock.json
 # Nested git worktrees, each formatted in its own checkout
 .worktrees/
+.claude/worktrees/

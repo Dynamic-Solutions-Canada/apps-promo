@@ -9,6 +9,7 @@ obj/
 /.artifacts/
 /.windows-build/
 /.worktrees/
+/.claude/worktrees/
 .secrets/
 .aws/
 .env
