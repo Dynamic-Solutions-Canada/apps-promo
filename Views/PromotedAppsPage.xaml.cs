@@ -18,10 +18,19 @@ namespace TechnicallyReal.Promo;
 /// from GitHub, and retains bundled assets as an offline first-run fallback. The app
 /// the page is running inside is filtered out by package family name.
 /// </summary>
+/// <remarks>
+/// The bundled manifest is only as current as the consuming app's pin, so on a first visit
+/// showing it straight away flashed a shorter list that the refresh then replaced. With no
+/// cache the page waits briefly for the refresh, and shows the bundled list only if it is slow.
+/// A refresh that finds the manifest unchanged leaves the cards alone rather than rebuilding them.
+/// </remarks>
 public sealed partial class PromotedAppsPage : Page
 {
     private static readonly Uri ManifestUri = new(
         "https://raw.githubusercontent.com/Dynamic-Solutions-Canada/apps-promo/main/Assets/PromotedApps/apps.json");
+
+    /// <summary>How long a first visit waits for the live catalog before showing the bundled one.</summary>
+    private static readonly TimeSpan FirstVisitWait = TimeSpan.FromMilliseconds(1500);
 
     private static readonly HttpClient HttpClient = new()
     {
@@ -43,7 +52,15 @@ public sealed partial class PromotedAppsPage : Page
         InitializeComponent();
 
         ApplyText();
-        AppList.ItemsSource = LoadDisplayedApps();
+
+        // A cached catalog is shown at once. Without one, the bundled catalog waits for the
+        // refresh in PromotedAppsPage_Loaded, so a first visit does not show a stale list.
+        List<PromotedApp> cached = LoadApps(GetCacheDirectory());
+        if (cached.Count > 0)
+        {
+            AppList.ItemsSource = cached;
+        }
+
         Loaded += PromotedAppsPage_Loaded;
         Loaded += (_, _) =>
         {
@@ -55,18 +72,39 @@ public sealed partial class PromotedAppsPage : Page
 
     /// <summary>
     /// Refreshes the central manifest once after the page loads. Existing cards stay
-    /// visible if GitHub is unavailable or returns unusable data.
+    /// visible if GitHub is unavailable or returns unusable data, and are left untouched
+    /// when the manifest has not changed.
     /// </summary>
     private async void PromotedAppsPage_Loaded(object sender, RoutedEventArgs e)
     {
         Loaded -= PromotedAppsPage_Loaded;
 
-        List<PromotedApp> apps = await RefreshCacheAsync();
-        if (apps.Count > 0)
+        Task<RefreshResult> refresh = RefreshCacheAsync();
+
+        // First visit: give the live catalog a moment, then fall back to the bundled one.
+        if (AppList.ItemsSource == null)
         {
-            AppList.ItemsSource = apps;
+            Task first = await Task.WhenAny(refresh, Task.Delay(FirstVisitWait));
+            if (first != refresh)
+            {
+                AppList.ItemsSource = LoadApps(GetBundledDirectory());
+            }
+        }
+
+        RefreshResult result = await refresh;
+        if (result.Apps.Count > 0 && (result.Changed || AppList.ItemsSource == null))
+        {
+            AppList.ItemsSource = result.Apps;
+        }
+        else if (AppList.ItemsSource == null)
+        {
+            // Offline first visit: the refresh failed before the wait ran out.
+            AppList.ItemsSource = LoadApps(GetBundledDirectory());
         }
     }
+
+    /// <summary>A refresh's apps, empty on failure, and whether the cached manifest changed.</summary>
+    private readonly record struct RefreshResult(List<PromotedApp> Apps, bool Changed);
 
     /// <summary>Re-applies the page's text after the consumer changes its UI language.</summary>
     private void PromoLocalization_Changed()
@@ -130,9 +168,10 @@ public sealed partial class PromotedAppsPage : Page
     /// <summary>
     /// Downloads a changed manifest and all of its relative icons, then publishes the
     /// manifest to the cache last so readers never observe a partially refreshed set.
-    /// Returns an empty list on failure, leaving the currently displayed data intact.
+    /// Returns no apps on failure, leaving the currently displayed data intact, and
+    /// <c>Changed</c> false when the cached manifest was already current.
     /// </summary>
-    private static async Task<List<PromotedApp>> RefreshCacheAsync()
+    private static async Task<RefreshResult> RefreshCacheAsync()
     {
         try
         {
@@ -143,7 +182,7 @@ public sealed partial class PromotedAppsPage : Page
             if (File.Exists(cachedManifestPath) &&
                 string.Equals(await File.ReadAllTextAsync(cachedManifestPath), manifest, StringComparison.Ordinal))
             {
-                return LoadApps(cacheDirectory);
+                return new RefreshResult(LoadApps(cacheDirectory), Changed: false);
             }
 
             Directory.CreateDirectory(cacheDirectory);
@@ -162,11 +201,11 @@ public sealed partial class PromotedAppsPage : Page
             }
 
             await WriteTextAtomicallyAsync(cachedManifestPath, manifest);
-            return LoadApps(cacheDirectory);
+            return new RefreshResult(LoadApps(cacheDirectory), Changed: true);
         }
         catch
         {
-            return new List<PromotedApp>();
+            return new RefreshResult(new List<PromotedApp>(), Changed: false);
         }
     }
 
