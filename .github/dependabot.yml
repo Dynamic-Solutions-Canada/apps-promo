@@ -8,6 +8,12 @@ updates:
     groups:
       npm:
         patterns: ['*']
+      # The groups above cover only the weekly updates, so security updates need their own (HYG-8).
+      # Majors stay out of it, and get a pull request each.
+      npm-security:
+        applies-to: security-updates
+        patterns: ['*']
+        update-types: ['minor', 'patch']
 
   - package-ecosystem: nuget
     directory: '/Views/CompileCheck'
@@ -16,6 +22,10 @@ updates:
     groups:
       nuget:
         patterns: ['*']
+      nuget-security:
+        applies-to: security-updates
+        patterns: ['*']
+        update-types: ['minor', 'patch']
     ignore:
       # The compile check builds the page against the exact Windows App SDK version the kit pins,
       # which is what every consuming app compiles with. It moves by hand when the kit's pin
@@ -29,3 +39,7 @@ updates:
     groups:
       github-actions:
         patterns: ['*']
+      github-actions-security:
+        applies-to: security-updates
+        patterns: ['*']
+        update-types: ['minor', 'patch']
