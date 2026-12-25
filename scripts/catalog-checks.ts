@@ -20,9 +20,14 @@ export const ICON_SIZE = 256
  */
 export const APP_REPO_ICON_PATH = '/assets/generated/icon-256.png'
 
+/** Where every product page is. Promoted apps open their page, which offers every download (PROMO-5). */
+export const PRODUCT_PAGES = 'https://www.dynamic-solutions.ca/'
+
 /** One `ids.json` entry's fields these checks read. */
 interface SourceEntry {
   appId: string
+  /** The app's product page; every link opens the same page. */
+  destination?: string
   links?: AppLink[]
   /** Optional on Store products; when set, it replaces the Store's 50 px logo. */
   iconUrl?: string
@@ -74,6 +79,7 @@ export function findCatalogProblems(inputs: CatalogInputs): string[] {
       sourceLinksByAppId(source),
     ),
     ...checkLinksPerPlatform(apps),
+    ...checkDestinations(inputs.manifest, source),
     ...checkIcons(apps, iconUrlsByAppId(source), inputs.readIcon),
     ...findBlurbProblems(inputs.manifest, source.blurbTranslations),
   ]
@@ -230,6 +236,40 @@ function checkSourceLinks(
       problems.push(
         `${appId} is defined in ids.json but missing from apps.json`,
       )
+    }
+  }
+
+  return problems
+}
+
+/**
+ * Every app opens its product page, the one `ids.json` names, through `destination` (WinUI and Linux)
+ * and through every link (web). A store address in either would come back unnoticed otherwise.
+ */
+function checkDestinations(manifest: unknown, source: CatalogSource): string[] {
+  const problems: string[] = []
+  const declared = new Map(
+    [...Object.values(source.appOverrides), ...source.externalApps].map(
+      (entry) => [entry.appId, entry.destination],
+    ),
+  )
+  const { apps } = manifest as {
+    apps: { appId: string; destination?: string; links: AppLink[] }[]
+  }
+
+  for (const { appId, destination, links } of apps) {
+    if (!destination?.startsWith(PRODUCT_PAGES)) {
+      problems.push(`${appId} does not open a page on ${PRODUCT_PAGES}`)
+      continue
+    }
+    // An app ids.json doesn't define at all is reported by checkSourceLinks.
+    if (declared.has(appId) && declared.get(appId) !== destination) {
+      problems.push(
+        `${appId} destination in apps.json differs from the one in ids.json`,
+      )
+    }
+    if (links.some((link) => link.url !== destination)) {
+      problems.push(`${appId} has a link that is not its product page`)
     }
   }
 

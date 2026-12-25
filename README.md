@@ -59,7 +59,7 @@ The page never references a consumer's localization classes. When adding a strin
 
 ## Web and Android consumers
 
-`catalog.ts` exports the public manifest URL, types, and `parseCatalog` validation. Each entry has a stable `appId` for hiding the current product across platforms, and `links` containing a platform (`Android`, `Windows`, or `Web`), HTTPS URL, and action label. Use HTTPS Microsoft Store listings on Android, rather than the Windows-only `ms-windows-store:` scheme. Keep the original `destination`, `actionLabel`, and `packageFamilyName` fields for shipped WinUI consumers.
+`catalog.ts` exports the public manifest URL, types, and `parseCatalog` validation. Each entry has a stable `appId` for hiding the current product across platforms, and `links` containing a platform (`Android`, `Windows`, or `Web`), HTTPS URL, and action label. Every link opens the app's product page on `https://www.dynamic-solutions.ca/`, which offers each store and download, so an entry has one link, under the platform the app is mainly for. Never add a platform to that list: installed web apps refuse the whole catalog when they meet one they do not know. Keep the original `destination`, `actionLabel`, and `packageFamilyName` fields for shipped WinUI consumers.
 
 Show each description with `blurbFor(app, locale)`, which takes the app's BCP-47 locale tag (`fr-CA`, for example), picks the translation the WinUI page would, and falls back to the English `blurb`. An app that translates blurbs itself, for example through `promo.*` message keys, can drop those keys.
 
@@ -69,11 +69,11 @@ The consumer's checkout and build context must include this submodule. Catalog m
 
 `appOrder` in `ids.json` sets the shared display order across Store and web apps: alphabetical by display name, ignoring case. Every app must appear exactly once, and a new app goes in its alphabetical place. Consumers retain that order when hiding their own product. An optional `name` in `appOverrides` pins a publisher-approved display name instead of the current Store listing title; stable `appId` values remain unchanged when a product is renamed.
 
-Little Launcher's catalog description covers Windows and Linux AppImage. Keep that wording in `ids.json` under `blurbOverrides` as well as the generated manifest so refreshes preserve it. Its existing Store destination is for Windows; Linux AppImage downloads are available from the Little Launcher GitHub releases page.
+Little Launcher's catalog description covers Windows and Linux AppImage. Keep that wording in `ids.json` under `blurbOverrides` as well as the generated manifest so refreshes preserve it. Its product page offers both.
 
 ## Updating the promoted apps
 
-1. Add/remove Store product IDs in `ids.json` and add their stable `appId` and platform `links` under `appOverrides` (optionally set a `blurbOverrides` entry to replace the auto-extracted first line of the Store description). Add web apps, and apps with no Microsoft Store listing, under `externalApps`, including a destination and a repository-owned icon URL. Give a Store product an `iconUrl` in its `appOverrides` entry once its 256 px icon exists (see "Icons").
+1. Add/remove Store product IDs in `ids.json` and add their stable `appId`, product page (`destination`) and `links` under `appOverrides` (optionally set a `blurbOverrides` entry to replace the auto-extracted first line of the Store description). Add web apps, and apps with no Microsoft Store listing, under `externalApps`, including the product page as destination and a repository-owned icon URL. Give a Store product an `iconUrl` in its `appOverrides` entry once its 256 px icon exists (see "Icons").
 2. Run `npm run catalog:refresh` (or `.\scripts\refresh-catalog.ps1`) in Windows PowerShell: it queries the Store's StoreEdgeFD endpoint and regenerates `Assets/PromotedApps/apps.json` plus the icon files.
 3. Translate any new or changed English blurb (see "Translated descriptions"): add the app's `blurbTranslations` entry in `ids.json`, and the same six texts as its `blurbs` in the manifest. The refresh warns about an app with missing translations and writes the ones it has. A new Store product's English is known only after the refresh, so translate it then.
 4. Run `npm run validate`, which checks that `ids.json`, the manifest, the translations and the icons still agree. Then review, commit, and push the diff. Existing app releases receive the update the next time their promo page opens. Then release it as a patch with the `release` skill, so the next release of each app bundles it (see "Versioning").
@@ -114,11 +114,11 @@ Catalog icons are 256 px squares, taken from each app repo at `assets/generated/
 
 Every app with a public listing gets an entry when the listing goes live. Choose its `appId` once; it never changes, even if the product is renamed. These shipped apps are missing, and each waits on the item named:
 
-| App         | Waits on                              | Entry when ready                                                        |
-| ----------- | ------------------------------------- | ----------------------------------------------------------------------- |
-| PhoneLock   | A Google Play listing                 | `externalApps` entry with the Play link as destination and Android link |
-| SonarBridge | A Google Play listing                 | `externalApps` entry with the Play link as destination and Android link |
-| Game's Up   | A public product page, if it gets one | `externalApps` entry with the page as destination and Web link          |
+| App         | Waits on                                 | Entry when ready                                                   |
+| ----------- | ---------------------------------------- | ------------------------------------------------------------------ |
+| PhoneLock   | A Google Play listing and a product page | `externalApps` entry with the page as destination and Android link |
+| SonarBridge | A Google Play listing and a product page | `externalApps` entry with the page as destination and Android link |
+| Game's Up   | A public product page, if it gets one    | `externalApps` entry with the page as destination and Web link     |
 
 Every new entry also needs its app repo's 256 px icon at `assets/generated/icon-256.png` for its `iconUrl`, its alphabetical place in `appOrder`, and its description in all six translated wording catalogs under `blurbTranslations`. Internal and client-specific apps are not listed.
 

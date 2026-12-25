@@ -3,8 +3,8 @@
   "publisher": "Dynamic Solutions (CA)",
   "apps": [
     {
-      "destination": "ms-windows-store://pdp/?ProductId=9N3F55DFWLQP",
-      "actionLabel": "View in Store",
+      "destination": "https://www.dynamic-solutions.ca/chatmixr",
+      "actionLabel": "Visit website",
       "name": "ChatMixr",
       "blurb": "Balance game and chat audio on any headset, with a slider or your Arctis ChatMix wheel.",
       "blurbs": {
@@ -21,14 +21,14 @@
       "links": [
         {
           "platform": "Windows",
-          "url": "https://apps.microsoft.com/detail/9N3F55DFWLQP",
-          "label": "Microsoft Store"
+          "url": "https://www.dynamic-solutions.ca/chatmixr",
+          "label": "Visit website"
         }
       ]
     },
     {
-      "destination": "ms-windows-store://pdp/?ProductId=9P1S2QJFXZFW",
-      "actionLabel": "View in Store",
+      "destination": "https://www.dynamic-solutions.ca/displayswitchr",
+      "actionLabel": "Visit website",
       "name": "DisplaySwitchr",
       "blurb": "Plug in a USB hub and your PC switches its displays and audio to match.",
       "blurbs": {
@@ -45,14 +45,14 @@
       "links": [
         {
           "platform": "Windows",
-          "url": "https://apps.microsoft.com/detail/9P1S2QJFXZFW",
-          "label": "Microsoft Store"
+          "url": "https://www.dynamic-solutions.ca/displayswitchr",
+          "label": "Visit website"
         }
       ]
     },
     {
-      "destination": "ms-windows-store://pdp/?ProductId=9MWC6165N7DH",
-      "actionLabel": "View in Store",
+      "destination": "https://www.dynamic-solutions.ca/immichdrive",
+      "actionLabel": "Visit website",
       "name": "ImmichDrive",
       "blurb": "Your Immich photo and video library in Windows File Explorer, as a native cloud drive.",
       "blurbs": {
@@ -69,14 +69,14 @@
       "links": [
         {
           "platform": "Windows",
-          "url": "https://apps.microsoft.com/detail/9MWC6165N7DH",
-          "label": "Microsoft Store"
+          "url": "https://www.dynamic-solutions.ca/immichdrive",
+          "label": "Visit website"
         }
       ]
     },
     {
-      "destination": "ms-windows-store://pdp/?ProductId=9P3ZZBDQ6PJF",
-      "actionLabel": "View in Store",
+      "destination": "https://www.dynamic-solutions.ca/little-launcher",
+      "actionLabel": "Visit website",
       "name": "Little Launcher",
       "blurb": "Launch apps and websites from your tray on Windows and Linux. Windows is available in the Store; Linux uses AppImage.",
       "blurbs": {
@@ -93,14 +93,14 @@
       "links": [
         {
           "platform": "Windows",
-          "url": "https://apps.microsoft.com/detail/9P3ZZBDQ6PJF",
-          "label": "Microsoft Store"
+          "url": "https://www.dynamic-solutions.ca/little-launcher",
+          "label": "Visit website"
         }
       ]
     },
     {
-      "destination": "ms-windows-store://pdp/?ProductId=9PCX2XGQ7CJS",
-      "actionLabel": "View in Store",
+      "destination": "https://www.dynamic-solutions.ca/persistent",
+      "actionLabel": "Visit website",
       "name": "Persistent",
       "blurb": "Reminders that don't give up.",
       "blurbs": {
@@ -116,24 +116,14 @@
       "appId": "persistent",
       "links": [
         {
-          "platform": "Windows",
-          "url": "https://apps.microsoft.com/detail/9PCX2XGQ7CJS",
-          "label": "Microsoft Store"
-        },
-        {
-          "platform": "Android",
-          "url": "https://play.google.com/store/apps/details?id=ca.dynamicsolutions.persistent",
-          "label": "Google Play"
-        },
-        {
           "platform": "Web",
-          "url": "https://persistent.dynamic-solutions.ca",
+          "url": "https://www.dynamic-solutions.ca/persistent",
           "label": "Visit website"
         }
       ]
     },
     {
-      "destination": "https://printstream.app",
+      "destination": "https://www.dynamic-solutions.ca/printstream",
       "actionLabel": "Visit website",
       "name": "PrintStream",
       "blurb": "Manage your 3D printers, one or a whole farm, from any device.",
@@ -150,25 +140,15 @@
       "appId": "printstream",
       "links": [
         {
-          "platform": "Android",
-          "url": "https://play.google.com/store/apps/details?id=app.printstream",
-          "label": "Google Play"
-        },
-        {
-          "platform": "Windows",
-          "url": "https://apps.microsoft.com/detail/9N2CJ8BB9RTZ",
-          "label": "Microsoft Store"
-        },
-        {
           "platform": "Web",
-          "url": "https://printstream.app",
+          "url": "https://www.dynamic-solutions.ca/printstream",
           "label": "Visit website"
         }
       ]
     },
     {
-      "destination": "ms-windows-store://pdp/?ProductId=9PB5FJ08PNVJ",
-      "actionLabel": "View in Store",
+      "destination": "https://www.dynamic-solutions.ca/repilot",
+      "actionLabel": "Visit website",
       "name": "Repilot",
       "blurb": "Make the Copilot key do what you want.",
       "blurbs": {
@@ -185,14 +165,14 @@
       "links": [
         {
           "platform": "Windows",
-          "url": "https://apps.microsoft.com/detail/9PB5FJ08PNVJ",
-          "label": "Microsoft Store"
+          "url": "https://www.dynamic-solutions.ca/repilot",
+          "label": "Visit website"
         }
       ]
     },
     {
-      "destination": "ms-windows-store://pdp/?ProductId=9MTQWTX87B8J",
-      "actionLabel": "View in Store",
+      "destination": "https://www.dynamic-solutions.ca/tray-control-for-wsl",
+      "actionLabel": "Visit website",
       "name": "Tray Control for WSL",
       "blurb": "See at a glance which of your WSL distros are running, and start or stop them from the Windows tray.",
       "blurbs": {
@@ -209,8 +189,8 @@
       "links": [
         {
           "platform": "Windows",
-          "url": "https://apps.microsoft.com/detail/9MTQWTX87B8J",
-          "label": "Microsoft Store"
+          "url": "https://www.dynamic-solutions.ca/tray-control-for-wsl",
+          "label": "Visit website"
         }
       ]
     }

@@ -132,7 +132,7 @@ foreach ($id in $ids.productIds) {
     if (-not $blurb) { $blurb = Get-BriefDescription $payload.Description }
 
     $metadata = $ids.appOverrides.$id
-    if (-not $metadata.appId -or -not $metadata.links) {
+    if (-not $metadata.appId -or -not $metadata.links -or -not $metadata.destination) {
         throw "Missing appOverrides metadata for $id"
     }
 
@@ -143,8 +143,8 @@ foreach ($id in $ids.productIds) {
     $apps += [ordered]@{
         appId             = $metadata.appId
         links             = @($metadata.links)
-        destination       = "ms-windows-store://pdp/?ProductId=$id"
-        actionLabel       = "View in Store"
+        destination       = $metadata.destination
+        actionLabel       = "Visit website"
         name              = $name
         blurb             = $blurb
         blurbs            = Get-BlurbTranslations $metadata.appId $blurb

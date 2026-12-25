@@ -12,25 +12,15 @@
     {
       "name": "PrintStream",
       "blurb": "Manage your 3D printers, one or a whole farm, from any device.",
-      "destination": "https://printstream.app",
+      "destination": "https://www.dynamic-solutions.ca/printstream",
       "actionLabel": "Visit website",
       "iconUrl": "https://raw.githubusercontent.com/PrintStreamApp/printstream/main/apps/web/public/icon-192.png",
       "icon": "printstream.png",
       "appId": "printstream",
       "links": [
         {
-          "platform": "Android",
-          "url": "https://play.google.com/store/apps/details?id=app.printstream",
-          "label": "Google Play"
-        },
-        {
-          "platform": "Windows",
-          "url": "https://apps.microsoft.com/detail/9N2CJ8BB9RTZ",
-          "label": "Microsoft Store"
-        },
-        {
           "platform": "Web",
-          "url": "https://printstream.app",
+          "url": "https://www.dynamic-solutions.ca/printstream",
           "label": "Visit website"
         }
       ]
@@ -122,33 +112,36 @@
     "9PB5FJ08PNVJ": {
       "appId": "repilot",
       "iconUrl": "https://raw.githubusercontent.com/Dynamic-Solutions-Canada/repilot/main/assets/generated/icon-256.png",
+      "destination": "https://www.dynamic-solutions.ca/repilot",
       "links": [
         {
           "platform": "Windows",
-          "url": "https://apps.microsoft.com/detail/9PB5FJ08PNVJ",
-          "label": "Microsoft Store"
+          "url": "https://www.dynamic-solutions.ca/repilot",
+          "label": "Visit website"
         }
       ]
     },
     "9P3ZZBDQ6PJF": {
       "appId": "little-launcher",
       "iconUrl": "https://raw.githubusercontent.com/Dynamic-Solutions-Canada/little-launcher/main/assets/generated/icon-256.png",
+      "destination": "https://www.dynamic-solutions.ca/little-launcher",
       "links": [
         {
           "platform": "Windows",
-          "url": "https://apps.microsoft.com/detail/9P3ZZBDQ6PJF",
-          "label": "Microsoft Store"
+          "url": "https://www.dynamic-solutions.ca/little-launcher",
+          "label": "Visit website"
         }
       ]
     },
     "9MWC6165N7DH": {
       "appId": "drive-for-immich",
       "iconUrl": "https://raw.githubusercontent.com/Dynamic-Solutions-Canada/immich-drive/main/assets/generated/icon-256.png",
+      "destination": "https://www.dynamic-solutions.ca/immichdrive",
       "links": [
         {
           "platform": "Windows",
-          "url": "https://apps.microsoft.com/detail/9MWC6165N7DH",
-          "label": "Microsoft Store"
+          "url": "https://www.dynamic-solutions.ca/immichdrive",
+          "label": "Visit website"
         }
       ],
       "name": "ImmichDrive"
@@ -156,20 +149,11 @@
     "9PCX2XGQ7CJS": {
       "appId": "persistent",
       "iconUrl": "https://raw.githubusercontent.com/Dynamic-Solutions-Canada/persistent/main/assets/generated/icon-256.png",
+      "destination": "https://www.dynamic-solutions.ca/persistent",
       "links": [
         {
-          "platform": "Windows",
-          "url": "https://apps.microsoft.com/detail/9PCX2XGQ7CJS",
-          "label": "Microsoft Store"
-        },
-        {
-          "platform": "Android",
-          "url": "https://play.google.com/store/apps/details?id=ca.dynamicsolutions.persistent",
-          "label": "Google Play"
-        },
-        {
           "platform": "Web",
-          "url": "https://persistent.dynamic-solutions.ca",
+          "url": "https://www.dynamic-solutions.ca/persistent",
           "label": "Visit website"
         }
       ]
@@ -177,33 +161,36 @@
     "9P1S2QJFXZFW": {
       "appId": "hub-display-switch",
       "iconUrl": "https://raw.githubusercontent.com/Dynamic-Solutions-Canada/displayswitchr/main/assets/generated/icon-256.png",
+      "destination": "https://www.dynamic-solutions.ca/displayswitchr",
       "links": [
         {
           "platform": "Windows",
-          "url": "https://apps.microsoft.com/detail/9P1S2QJFXZFW",
-          "label": "Microsoft Store"
+          "url": "https://www.dynamic-solutions.ca/displayswitchr",
+          "label": "Visit website"
         }
       ]
     },
     "9N3F55DFWLQP": {
       "appId": "chatmixr",
       "iconUrl": "https://raw.githubusercontent.com/Dynamic-Solutions-Canada/chatmixr/main/assets/generated/icon-256.png",
+      "destination": "https://www.dynamic-solutions.ca/chatmixr",
       "links": [
         {
           "platform": "Windows",
-          "url": "https://apps.microsoft.com/detail/9N3F55DFWLQP",
-          "label": "Microsoft Store"
+          "url": "https://www.dynamic-solutions.ca/chatmixr",
+          "label": "Visit website"
         }
       ]
     },
     "9MTQWTX87B8J": {
       "appId": "tray-control-for-wsl",
       "iconUrl": "https://raw.githubusercontent.com/Dynamic-Solutions-Canada/tray-control-for-wsl/main/assets/generated/icon-256.png",
+      "destination": "https://www.dynamic-solutions.ca/tray-control-for-wsl",
       "links": [
         {
           "platform": "Windows",
-          "url": "https://apps.microsoft.com/detail/9MTQWTX87B8J",
-          "label": "Microsoft Store"
+          "url": "https://www.dynamic-solutions.ca/tray-control-for-wsl",
+          "label": "Visit website"
         }
       ]
     }

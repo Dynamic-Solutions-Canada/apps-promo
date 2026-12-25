@@ -65,12 +65,26 @@ test('reports a manifest out of appOrder order', () => {
 
 test('reports links edited in only one of the two files', () => {
   const inputs = committedInputs()
-  inputs.manifest.apps
-    .find((app: any) => app.appId === 'printstream')
-    .links.pop()
+  inputs.manifest.apps.find(
+    (app: any) => app.appId === 'printstream',
+  ).links[0].label = 'Open'
 
   assert.deepEqual(findCatalogProblems(inputs), [
     'printstream links in apps.json differ from its links in ids.json',
+  ])
+})
+
+test('reports an app that opens a store instead of its product page', () => {
+  const inputs = committedInputs()
+  const app = (id: string) =>
+    inputs.manifest.apps.find((entry: any) => entry.appId === id)
+  app('chatmixr').destination = 'ms-windows-store://pdp/?ProductId=9N3F55DFWLQP'
+  app('persistent').destination += '-old'
+
+  assert.deepEqual(findCatalogProblems(inputs), [
+    'chatmixr does not open a page on https://www.dynamic-solutions.ca/',
+    'persistent destination in apps.json differs from the one in ids.json',
+    'persistent has a link that is not its product page',
   ])
 })
 

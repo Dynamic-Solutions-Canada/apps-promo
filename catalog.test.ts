@@ -37,7 +37,7 @@ test('the bundled catalog has stable identities and browser-safe platform links'
     apps
       .find((app) => app.appId === 'printstream')
       ?.links.map((link) => link.platform),
-    ['Android', 'Windows', 'Web'],
+    ['Web'],
   )
   assert.equal(apps.filter((app) => app.appId !== 'persistent').length, 7)
   assert.ok(
