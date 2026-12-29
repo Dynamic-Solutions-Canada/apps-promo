@@ -6,7 +6,8 @@
     "9PB5FJ08PNVJ",
     "9P1S2QJFXZFW",
     "9N3F55DFWLQP",
-    "9MTQWTX87B8J"
+    "9MTQWTX87B8J",
+    "9NCH8BGX7TRD"
   ],
   "externalApps": [
     {
@@ -32,7 +33,8 @@
     "9PCX2XGQ7CJS": "Reminders that don't give up.",
     "9P1S2QJFXZFW": "Plug in a USB hub and your PC switches its displays and audio to match.",
     "9N3F55DFWLQP": "Balance game and chat audio on any headset, with a slider or your Arctis ChatMix wheel.",
-    "9MTQWTX87B8J": "See at a glance which of your WSL distros are running, and start or stop them from the Windows tray."
+    "9MTQWTX87B8J": "See at a glance which of your WSL distros are running, and start or stop them from the Windows tray.",
+    "9NCH8BGX7TRD": "See the CPU, memory, disk and network use of your servers in the tray, and open an SSH terminal on any of them in one click."
   },
   "blurbTranslations": {
     "printstream": {
@@ -97,6 +99,15 @@
       "zh-CN": "在任何耳机上平衡游戏和聊天音频，可使用滑块或 Arctis 的 ChatMix 滚轮。",
       "pt-BR": "Equilibre o áudio do jogo e do chat em qualquer headset, com um controle deslizante ou a roda ChatMix do seu Arctis.",
       "ja-JP": "どのヘッドセットでも、スライダーまたは Arctis の ChatMix ホイールでゲームとチャットの音量バランスを調整できます。"
+    },
+    "tray-control-for-servers": {
+      "source": "See the CPU, memory, disk and network use of your servers in the tray, and open an SSH terminal on any of them in one click.",
+      "es-ES": "Consulta el uso de CPU, memoria, disco y red de tus servidores en la bandeja del sistema, y abre un terminal SSH en cualquiera de ellos con un clic.",
+      "fr-FR": "Voyez l’utilisation du processeur, de la mémoire, du disque et du réseau de vos serveurs dans la zone de notification, et ouvrez un terminal SSH sur n’importe lequel en un clic.",
+      "de-DE": "Sieh CPU-, Arbeitsspeicher-, Datenträger- und Netzwerkauslastung deiner Server im Infobereich, und öffne auf jedem mit einem Klick ein SSH-Terminal.",
+      "zh-CN": "在系统托盘中查看服务器的 CPU、内存、磁盘和网络使用情况，并一键在任意服务器上打开 SSH 终端。",
+      "pt-BR": "Veja o uso de CPU, memória, disco e rede dos seus servidores na bandeja do sistema e abra um terminal SSH em qualquer um deles com um clique.",
+      "ja-JP": "サーバーの CPU、メモリ、ディスク、ネットワークの使用状況をシステム トレイで確認し、ワンクリックで SSH ターミナルを開けます。"
     },
     "tray-control-for-wsl": {
       "source": "See at a glance which of your WSL distros are running, and start or stop them from the Windows tray.",
@@ -193,6 +204,18 @@
           "label": "Visit website"
         }
       ]
+    },
+    "9NCH8BGX7TRD": {
+      "appId": "tray-control-for-servers",
+      "iconUrl": "https://raw.githubusercontent.com/Dynamic-Solutions-Canada/tray-control-for-servers/main/assets/generated/icon-256.png",
+      "destination": "https://www.dynamic-solutions.ca/tray-control-for-servers",
+      "links": [
+        {
+          "platform": "Windows",
+          "url": "https://www.dynamic-solutions.ca/tray-control-for-servers",
+          "label": "Visit website"
+        }
+      ]
     }
   },
   "appOrder": [
@@ -203,6 +226,7 @@
     "persistent",
     "printstream",
     "repilot",
+    "tray-control-for-servers",
     "tray-control-for-wsl"
   ]
 }

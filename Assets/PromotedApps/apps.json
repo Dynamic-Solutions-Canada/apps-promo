@@ -171,6 +171,30 @@
       ]
     },
     {
+      "destination": "https://www.dynamic-solutions.ca/tray-control-for-servers",
+      "actionLabel": "Visit website",
+      "name": "Tray Control for Servers",
+      "blurb": "See the CPU, memory, disk and network use of your servers in the tray, and open an SSH terminal on any of them in one click.",
+      "blurbs": {
+        "es-ES": "Consulta el uso de CPU, memoria, disco y red de tus servidores en la bandeja del sistema, y abre un terminal SSH en cualquiera de ellos con un clic.",
+        "fr-FR": "Voyez l’utilisation du processeur, de la mémoire, du disque et du réseau de vos serveurs dans la zone de notification, et ouvrez un terminal SSH sur n’importe lequel en un clic.",
+        "de-DE": "Sieh CPU-, Arbeitsspeicher-, Datenträger- und Netzwerkauslastung deiner Server im Infobereich, und öffne auf jedem mit einem Klick ein SSH-Terminal.",
+        "zh-CN": "在系统托盘中查看服务器的 CPU、内存、磁盘和网络使用情况，并一键在任意服务器上打开 SSH 终端。",
+        "pt-BR": "Veja o uso de CPU, memória, disco e rede dos seus servidores na bandeja do sistema e abra um terminal SSH em qualquer um deles com um clique.",
+        "ja-JP": "サーバーの CPU、メモリ、ディスク、ネットワークの使用状況をシステム トレイで確認し、ワンクリックで SSH ターミナルを開けます。"
+      },
+      "packageFamilyName": "DynamicSolutionsCA.TrayControlforServers_3y7xdm7hdtb94",
+      "icon": "9NCH8BGX7TRD.png",
+      "appId": "tray-control-for-servers",
+      "links": [
+        {
+          "platform": "Windows",
+          "url": "https://www.dynamic-solutions.ca/tray-control-for-servers",
+          "label": "Visit website"
+        }
+      ]
+    },
+    {
       "destination": "https://www.dynamic-solutions.ca/tray-control-for-wsl",
       "actionLabel": "Visit website",
       "name": "Tray Control for WSL",

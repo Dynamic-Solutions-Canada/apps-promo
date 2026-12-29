@@ -5,7 +5,7 @@ import { blurbFor, parseCatalog, TRANSLATED_WORDINGS } from './catalog.js'
 
 test('the bundled catalog has stable identities and browser-safe platform links', () => {
   const apps = parseCatalog(manifest)
-  assert.equal(apps.length, 8)
+  assert.equal(apps.length, 9)
   assert.deepEqual(
     apps.map((app) => app.name),
     [
@@ -16,6 +16,7 @@ test('the bundled catalog has stable identities and browser-safe platform links'
       'Persistent',
       'PrintStream',
       'Repilot',
+      'Tray Control for Servers',
       'Tray Control for WSL',
     ],
   )
@@ -39,7 +40,7 @@ test('the bundled catalog has stable identities and browser-safe platform links'
       ?.links.map((link) => link.platform),
     ['Web'],
   )
-  assert.equal(apps.filter((app) => app.appId !== 'persistent').length, 7)
+  assert.equal(apps.filter((app) => app.appId !== 'persistent').length, 8)
   assert.ok(
     apps
       .find((app) => app.appId === 'printstream')

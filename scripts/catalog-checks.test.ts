@@ -19,6 +19,7 @@ const ICONS_AT_256 = new Set([
   '9P3ZZBDQ6PJF.png',
   '9PB5FJ08PNVJ.png',
   '9PCX2XGQ7CJS.png',
+  '9NCH8BGX7TRD.png',
 ])
 
 /** Icon size for a fixture: 256 px for the files in `extra` or ICONS_AT_256, otherwise 50 px. */
